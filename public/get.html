@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>File Share – Get a file</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Get your file</h1>
+    <p class="muted">Enter the code shown on your phone.</p>
+
+    <form id="code-form" novalidate>
+      <!-- autocomplete=off: a shared PC's browser must not remember or suggest past codes -->
+      <input id="code-input" class="code-input" name="code" type="text"
+             inputmode="numeric" autocomplete="off" spellcheck="false"
+             maxlength="7" placeholder="000 000" aria-label="6-digit code" autofocus>
+      <button id="get-btn" type="submit" disabled>Get file</button>
+    </form>
+
+    <section id="file-view" hidden>
+      <div class="file-row">
+        <div>
+          <p id="file-name" class="file-name"></p>
+          <p id="file-size" class="muted small"></p>
+        </div>
+      </div>
+      <p class="muted small">Your download should start automatically.</p>
+      <button id="again-btn" type="button">Download again</button>
+      <button id="done-btn" type="button" class="secondary">Done (clear this page)</button>
+      <p class="muted small hint">On a shared computer, delete the file from Downloads when you've finished presenting.</p>
+    </section>
+
+    <p id="error" class="error" role="alert" hidden></p>
+  </main>
+
+  <p class="footer-link"><a href="/">Upload a file instead</a></p>
+
+  <script src="js/get.js"></script>
+</body>
+</html>

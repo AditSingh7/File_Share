@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>File Share – My uploads</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>My uploads</h1>
+    <p class="muted small">Uploads from this device. Files delete themselves 24 hours after upload.</p>
+
+    <p id="empty" class="muted empty" hidden>Nothing here yet. Files you upload on this device will show up here.</p>
+    <ul id="list" class="upload-list"></ul>
+
+    <p id="error" class="error" role="alert" hidden></p>
+  </main>
+
+  <p class="footer-link"><a href="/">Upload a file</a></p>
+
+  <template id="item-template">
+    <li class="upload-item">
+      <p class="file-name" data-field="name"></p>
+      <p class="muted small" data-field="meta"></p>
+      <div class="code-box">
+        <p class="code code-sm" data-field="code"></p>
+        <p class="muted small" data-field="countdown"></p>
+      </div>
+      <div class="actions">
+        <button type="button" data-action="new-code">New code</button>
+        <button type="button" class="danger" data-action="delete">Delete now</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="js/ui.js"></script>
+  <script src="js/uploads-store.js"></script>
+  <script src="js/my-uploads.js"></script>
+</body>
+</html>

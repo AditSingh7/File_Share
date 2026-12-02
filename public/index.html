@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>File Share – Upload</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>File Share</h1>
+    <p class="muted">Upload from your phone, open it on any computer with a code. No login.</p>
+
+    <!-- Step 1: choose and upload -->
+    <form id="upload-form" novalidate>
+      <label class="dropzone" for="file-input">
+        <span id="file-label">Tap to choose a file</span>
+        <span class="muted small">PDF, PPT, DOC, PNG, JPG or WebP · max 50 MB</span>
+      </label>
+      <input id="file-input" name="file" type="file" hidden
+             accept=".pdf,.ppt,.pptx,.doc,.docx,.png,.jpg,.jpeg,.webp">
+      <button id="upload-btn" type="submit" disabled>Upload</button>
+    </form>
+
+    <!-- Step 2: progress -->
+    <section id="progress-view" hidden>
+      <p id="progress-text">Uploading… 0%</p>
+      <progress id="progress-bar" max="100" value="0"></progress>
+      <button id="cancel-btn" type="button" class="secondary">Cancel</button>
+    </section>
+
+    <!-- Step 3: the code -->
+    <section id="result-view" hidden>
+      <p class="muted">Enter this code on the computer</p>
+      <p id="code" class="code" aria-live="polite"></p>
+      <p id="countdown" class="muted"></p>
+      <button id="new-code-btn" type="button" hidden>Get a new code</button>
+      <button id="again-btn" type="button" class="secondary">Upload another file</button>
+    </section>
+
+    <p id="error" class="error" role="alert" hidden></p>
+  </main>
+
+  <p class="footer-link">
+    <a href="/my-uploads">My uploads</a> · <a href="/get">Have a code? Get a file</a>
+  </p>
+
+  <script src="js/ui.js"></script>
+  <script src="js/uploads-store.js"></script>
+  <script src="js/upload.js"></script>
+</body>
+</html>

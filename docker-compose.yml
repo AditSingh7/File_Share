@@ -1,0 +1,35 @@
+# Local development database. Start it with:  docker compose up -d
+# Production uses Supabase Postgres instead (see DATABASE_URL in .env.example).
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: fileshare
+      POSTGRES_PASSWORD: fileshare   # dev only; never reuse this anywhere real
+      POSTGRES_DB: fileshare
+    ports:
+      - "127.0.0.1:5432:5432"        # bound to localhost only: not reachable from your Wi-Fi
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fileshare -d fileshare"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # Optional local stand-in for Cloudflare R2 (same S3 API), to test STORAGE_DRIVER=r2 offline.
+  # Not started by default:  docker compose --profile s3 up -d --wait
+  # Adobe S3Mock: accepts any credentials and doesn't verify signatures, so it tests our code
+  # paths (upload, presigned download, delete, list), not R2's auth. Real R2 checks signatures.
+  s3:
+    image: adobe/s3mock:latest
+    profiles: ["s3"]
+    environment:
+      COM_ADOBE_TESTING_S3MOCK_STORE_INITIAL_BUCKETS: fileshare-dev
+    ports:
+      - "127.0.0.1:9090:9090"
+
+volumes:
+  pgdata:

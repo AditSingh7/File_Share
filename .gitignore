@@ -1,0 +1,17 @@
+# Dependencies (reinstalled with npm install)
+node_modules/
+
+# Secrets — only .env.example is committed
+.env
+.env.*
+!.env.example
+
+# Uploaded files from local development
+uploads/
+
+# Logs and OS/editor junk
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

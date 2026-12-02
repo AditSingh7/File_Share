@@ -1,0 +1,34 @@
+# Render Blueprint: Render reads this file to create and configure the web service.
+# Secrets are marked `sync: false`: Render asks for them in its dashboard instead of
+# reading them from this (public) file.
+services:
+  - type: web
+    name: file-share
+    runtime: node
+    plan: free            # fine for testing; switch to "starter" (always on) before real students use it
+    region: singapore     # keep the app close to the database and to your users
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true      # every push to the main branch redeploys
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY_HOPS
+        value: "1"        # exactly one proxy (Render's) sits in front of the app
+      - key: STORAGE_DRIVER
+        value: r2
+
+      # Secrets: you'll paste these in the Render dashboard
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_CA_CERT
+        sync: false
+      - key: R2_ACCOUNT_ID
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: R2_BUCKET
+        sync: false
