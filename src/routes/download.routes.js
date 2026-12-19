@@ -1,5 +1,6 @@
 // download.routes.js — the PC side: trade a code for a short-lived download link.
 import { Router } from 'express';
+import { create as contentDisposition } from 'content-disposition';
 import * as storage from '../storage/index.js';
 import * as files from '../services/file.service.js';
 import { findActiveCode } from '../services/code.service.js';
@@ -31,11 +32,19 @@ router.post('/redeem', redeemLimiter, async (req, res) => {
     return res.status(404).json({ error: NOT_FOUND });
   }
 
+  // Only PDFs get an in-browser preview link. The type was verified from the file's bytes at
+  // upload (file.service.js), so this can't be an HTML/SVG file pretending to be a PDF.
+  const isPdf = file.mimeType === 'application/pdf';
+
   res.set('Cache-Control', 'no-store');
   res.json({
     fileName: file.originalName,
     size: file.size,
+    isPdf,
     downloadUrl: await storage.getDownloadUrl(file.storageKey, file.originalName),
+    previewUrl: isPdf
+      ? await storage.getDownloadUrl(file.storageKey, file.originalName, { inline: true })
+      : null,
     expiresAt: new Date(entry.expiresAt).toISOString(),
   });
 });
@@ -52,6 +61,15 @@ router.get('/download/:token', (req, res) => {
   }
 
   // no-store: the shared PC's browser cache must not keep a copy of someone's file.
+  if (link.inline) {
+    // Verified PDF only (see /redeem): open in the browser's built-in PDF viewer.
+    res.set({
+      'Content-Type': 'application/pdf',
+      'Content-Disposition': contentDisposition(link.fileName, { type: 'inline' }),
+      'Cache-Control': 'no-store',
+    });
+    return res.sendFile(link.path);
+  }
   // res.download sends "Content-Disposition: attachment", so the browser saves the file instead of
   // rendering it on our domain. That stops an uploaded .html/.svg from running scripts as our site.
   res.download(link.path, link.fileName, {

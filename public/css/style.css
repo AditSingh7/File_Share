@@ -149,5 +149,34 @@ button.danger:hover:not(:disabled) { background: transparent; border-color: var(
 .empty { margin-top: 20px; }
 #new-code-btn { margin-top: 8px; }
 
+/* QR on the PC page. White background so it scans even in dark mode. */
+.qr-box {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.qr-box img { flex: none; background: #fff; padding: 6px; border-radius: 8px; }
+.qr-box p { margin: 0; }
+#file-view:not([hidden]) ~ .qr-box { display: none; }
+
+/* Shared-computer checkbox on the upload page */
+.check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.check input { margin-top: 3px; width: 18px; height: 18px; flex: none; }
+
+/* About page */
+.prose h2 { font-size: 1.05rem; margin: 20px 0 4px; }
+.prose p, .prose li { color: var(--muted); }
+.prose ul { padding-left: 20px; }
+
 .footer-link { text-align: center; margin-top: 16px; }
 a { color: var(--accent); }

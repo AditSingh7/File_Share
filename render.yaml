@@ -32,3 +32,7 @@ services:
         sync: false
       - key: R2_BUCKET
         sync: false
+      - key: ADMIN_TOKEN
+        generateValue: true   # Render creates a random secret; copy it from the dashboard when needed
+      - key: CONTACT_EMAIL
+        sync: false

@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import uploadRoutes from './routes/upload.routes.js';
 import downloadRoutes from './routes/download.routes.js';
 import manageRoutes from './routes/manage.routes.js';
+import siteRoutes from './routes/site.routes.js';
 import { config } from './config.js';
 import { query } from './db/index.js';
 
@@ -61,6 +62,7 @@ app.get('/api/health', async (req, res) => {
 app.use('/api', uploadRoutes);
 app.use('/api', downloadRoutes);
 app.use('/api', manageRoutes);
+app.use('/api', siteRoutes);
 
 // Unknown API routes get JSON, not an HTML 404 page
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));

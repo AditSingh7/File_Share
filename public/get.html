@@ -26,16 +26,22 @@
           <p id="file-size" class="muted small"></p>
         </div>
       </div>
-      <p class="muted small">Your download should start automatically.</p>
+      <p id="download-hint" class="muted small">Your download should start automatically.</p>
+      <button id="present-btn" type="button" hidden>Present (open PDF)</button>
       <button id="again-btn" type="button">Download again</button>
       <button id="done-btn" type="button" class="secondary">Done (clear this page)</button>
       <p class="muted small hint">On a shared computer, delete the file from Downloads when you've finished presenting.</p>
     </section>
 
     <p id="error" class="error" role="alert" hidden></p>
+
+    <div id="qr-box" class="qr-box">
+      <img src="/api/qr.svg" alt="QR code to open File Share on your phone" width="120" height="120">
+      <p class="muted small">File not uploaded yet? Scan this with your phone to open File Share, upload, then type the code here.</p>
+    </div>
   </main>
 
-  <p class="footer-link"><a href="/">Upload a file instead</a></p>
+  <p class="footer-link"><a href="/">Upload a file instead</a> · <a href="/about">About &amp; report a file</a></p>
 
   <script src="js/get.js"></script>
 </body>

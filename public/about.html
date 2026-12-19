@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>File Share – About &amp; privacy</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="card prose">
+    <h1>About File Share</h1>
+    <p>Get your presentation from your phone onto a classroom computer without signing in to email or WhatsApp on a shared machine.</p>
+
+    <h2>How it works</h2>
+    <ul>
+      <li>Upload a file on your phone and get a 6-digit code.</li>
+      <li>On the computer, open <strong>/get</strong> and type the code.</li>
+      <li>Codes last <span data-info="codeTtlMinutes">15</span> minutes. Need more time? Tap <em>New code</em> in My uploads.</li>
+    </ul>
+
+    <h2>Privacy</h2>
+    <ul>
+      <li>No accounts, no names, no email addresses.</li>
+      <li>Files are deleted automatically <span data-info="fileTtlHours">24</span> hours after upload, or immediately when you tap <em>Delete now</em>.</li>
+      <li>Files are stored privately. They can only be opened with a valid code, through links that expire within minutes.</li>
+      <li>Your IP address is used briefly to limit wrong codes and uploads, and is not stored with your file.</li>
+      <li>On a shared computer, delete the downloaded file from Downloads when you're done.</li>
+    </ul>
+
+    <h2>Allowed files</h2>
+    <p>PDF, PowerPoint (.ppt, .pptx), Word (.doc, .docx), PNG, JPG and WebP, up to <span data-info="maxFileSizeMb">50</span> MB.</p>
+
+    <h2>Report a file</h2>
+    <p id="report-text">If a code leads to something harmful or that shouldn't be shared, contact the site's maintainer with the code and it will be removed.</p>
+  </main>
+
+  <p class="footer-link"><a href="/">Upload a file</a> · <a href="/get">Get a file</a></p>
+
+  <script src="js/about.js"></script>
+</body>
+</html>

@@ -49,14 +49,16 @@ export async function save(tempPath) {
  *  - octet-stream                     -> never treated as HTML/script
  *  - no-store                         -> the shared PC's browser cache keeps no copy
  */
-export async function getDownloadUrl(key, fileName) {
+// { inline: true } is only ever passed for files whose CONTENT was verified as PDF: then the link
+// opens in the browser's PDF viewer for presenting. It's served from R2's domain, not ours.
+export async function getDownloadUrl(key, fileName, { inline = false } = {}) {
   return getSignedUrl(
     s3,
     new GetObjectCommand({
       Bucket: bucket,
       Key: key,
-      ResponseContentDisposition: contentDisposition(fileName, { type: 'attachment' }),
-      ResponseContentType: 'application/octet-stream',
+      ResponseContentDisposition: contentDisposition(fileName, { type: inline ? 'inline' : 'attachment' }),
+      ResponseContentType: inline ? 'application/pdf' : 'application/octet-stream',
       ResponseCacheControl: 'no-store',
     }),
     { expiresIn: Math.ceil(config.downloadLinkTtlMs / 1000) },

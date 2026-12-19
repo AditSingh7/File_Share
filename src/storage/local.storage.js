@@ -52,15 +52,18 @@ function sweepExpiredLinks(now = Date.now()) {
 }
 setInterval(sweepExpiredLinks, 60_000).unref(); // unref: don't keep the process alive for this
 
-/** A URL that downloads the file as `fileName`, valid for config.downloadLinkTtlMs. */
-export function getDownloadUrl(key, fileName) {
+/**
+ * A URL for the file, valid for config.downloadLinkTtlMs.
+ * Default: download as `fileName`. { inline: true } (PDFs only): open in the browser's PDF viewer.
+ */
+export function getDownloadUrl(key, fileName, { inline = false } = {}) {
   pathForKey(key); // validate the key early
   const token = randomBytes(32).toString('base64url');
-  downloadLinks.set(token, { key, fileName, expiresAt: Date.now() + config.downloadLinkTtlMs });
+  downloadLinks.set(token, { key, fileName, inline, expiresAt: Date.now() + config.downloadLinkTtlMs });
   return `/api/download/${token}`;
 }
 
-/** Resolve a local download token. Returns { path, fileName } or null if unknown/expired. */
+/** Resolve a local download token. Returns { path, fileName, inline } or null if unknown/expired. */
 export function resolveDownloadToken(token) {
   const link = downloadLinks.get(token);
   if (!link) return null;
@@ -68,7 +71,7 @@ export function resolveDownloadToken(token) {
     downloadLinks.delete(token);
     return null;
   }
-  return { path: pathForKey(link.key), fileName: link.fileName };
+  return { path: pathForKey(link.key), fileName: link.fileName, inline: link.inline };
 }
 
 /** Every stored object as { key, modifiedAt } (used to find orphaned bytes). */

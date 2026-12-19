@@ -85,4 +85,23 @@ export const config = Object.freeze({
   }),
 
   cleanupIntervalMs: intFromEnv('CLEANUP_INTERVAL_SECONDS', 60) * 1000,
+
+  // The site's public address, shown as a QR code on the PC page. Render sets
+  // RENDER_EXTERNAL_URL automatically; PUBLIC_URL wins if you add a custom domain.
+  publicUrl: process.env.PUBLIC_URL || process.env.RENDER_EXTERNAL_URL || null,
+
+  // Where people report a file (shown on /about). Optional.
+  contactEmail: process.env.CONTACT_EMAIL || null,
+
+  // Secret for the admin "remove a reported file" endpoint. Unset = endpoint disabled.
+  adminToken: adminTokenFromEnv(),
 });
+
+function adminTokenFromEnv() {
+  const token = process.env.ADMIN_TOKEN;
+  if (!token) return null;
+  if (token.length < 32) {
+    throw new Error('Config error: ADMIN_TOKEN must be at least 32 characters (use a random string).');
+  }
+  return token;
+}

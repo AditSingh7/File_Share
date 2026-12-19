@@ -19,6 +19,10 @@
       </label>
       <input id="file-input" name="file" type="file" hidden
              accept=".pdf,.ppt,.pptx,.doc,.docx,.png,.jpg,.jpeg,.webp">
+      <label class="check">
+        <input id="shared-pc" type="checkbox">
+        <span>I'm on a shared computer: don't keep this upload in "My uploads" on this device.</span>
+      </label>
       <button id="upload-btn" type="submit" disabled>Upload</button>
     </form>
 
@@ -42,7 +46,7 @@
   </main>
 
   <p class="footer-link">
-    <a href="/my-uploads">My uploads</a> · <a href="/get">Have a code? Get a file</a>
+    <a href="/my-uploads">My uploads</a> · <a href="/get">Have a code? Get a file</a> · <a href="/about">About</a>
   </p>
 
   <script src="js/ui.js"></script>

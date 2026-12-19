@@ -85,8 +85,10 @@
     xhr.addEventListener('load', () => {
       const body = xhr.response || {};
       if (xhr.status === 201 && body.code) {
-        currentUpload = body;
-        UploadsStore.add(body); // keeps the owner token so "My uploads" can manage it later
+        currentUpload = body; // kept in memory: "Get a new code" works while this page is open
+        // Keep the owner token so "My uploads" can manage it later, UNLESS this is a shared
+        // computer: then the next person at this PC must not inherit control of the file.
+        if (!$('shared-pc').checked) UploadsStore.add(body);
         showCode(body.code, body.expiresAt);
       } else {
         show('form');

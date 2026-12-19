@@ -68,7 +68,15 @@
       $('file-size').textContent = formatSize(file.size);
       form.hidden = true;
       fileView.hidden = false;
-      startDownload(file.downloadUrl);
+      // PDFs: offer "Present" (opens in the browser, nothing saved to Downloads) instead of
+      // downloading straight away. Everything else downloads automatically.
+      $('present-btn').hidden = !file.isPdf;
+      $('download-hint').textContent = file.isPdf
+        ? 'Open it to present, or download a copy.'
+        : 'Your download should start automatically.';
+      $('again-btn').textContent = file.isPdf ? 'Download' : 'Download again';
+      $('again-btn').className = file.isPdf ? 'secondary' : '';
+      if (!file.isPdf) startDownload(file.downloadUrl);
     } catch (err) {
       showError(err.message);
       input.select();
@@ -86,6 +94,27 @@
       startDownload(file.downloadUrl);
     } catch (err) {
       showError(err.message); // e.g. the code expired in the meantime
+    }
+  });
+
+  // Open the PDF in a new tab for presenting. The tab is opened synchronously in the click
+  // (so popup blockers allow it), then pointed at a FRESH short-lived link once we have it.
+  $('present-btn').addEventListener('click', async () => {
+    if (!currentCode) return;
+    showError('');
+    const tab = window.open('', '_blank');
+    try {
+      const file = await redeem(currentCode);
+      if (!file.previewUrl) throw new Error('Preview is only available for PDFs.');
+      if (tab) {
+        tab.opener = null; // the new tab gets no handle back to this page
+        tab.location.href = file.previewUrl;
+      } else {
+        window.location.href = file.previewUrl; // popups blocked: open here instead
+      }
+    } catch (err) {
+      if (tab) tab.close();
+      showError(err.message);
     }
   });
 
